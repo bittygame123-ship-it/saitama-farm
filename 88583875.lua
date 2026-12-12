@@ -1,4 +1,4 @@
--- Hey whats up skid get a life man
+-- Hey whats up skid get a life nigga u aint tuff
 -- [PART 1: RUNTIME ENVIRONMENT PROTECTION & INTEGRITY CHECK]
 do
 	local v = pcall
@@ -195,9 +195,10 @@ do
 		while true do
 			task.wait()
 			n3 = n3 + 1
-			if not (not (n2 >= 2 or n3 >= 8)) then
-				break
+			if not (n2 >= 2 or n3 >= 8) then
+				continue
 			end
+			break
 		end
 
 		connection:Disconnect()
@@ -1299,31 +1300,13 @@ do
 		Visible = false,
 	}, win)
 
-	-- General: automatic character reset after 9 kills
-	text(settingsPage, "GENERAL", 10, Enum.Font.GothamMedium, C.Dim, UDim2.fromOffset(20, 76), UDim2.fromOffset(200, 14))
-	local resetCard = card(settingsPage, UDim2.fromOffset(16, 94), UDim2.fromOffset(388, 52))
-	text(resetCard, "Reset Auto at 9th kill", 12, Enum.Font.GothamMedium, C.Text, UDim2.fromOffset(16, 9), UDim2.fromOffset(240, 16))
-	text(resetCard, "Resets your character after 9 kills while farming", 10, Enum.Font.Gotham, C.Dim, UDim2.fromOffset(16, 27), UDim2.fromOffset(290, 14))
-
-	local autoReset = v.autoReset
-	if autoReset == nil then
-		autoReset = true
-	end
-	getgenv().AutoResetAt9 = autoReset
-	local setResetVisual = makeSwitch(resetCard, 15, function(on)
-		getgenv().AutoResetAt9 = on
-		v.autoReset = on
-		pcall(fn)
-	end)
-	setResetVisual(autoReset, true)
-
-	text(settingsPage, "THEMES", 10, Enum.Font.GothamMedium, C.Dim, UDim2.fromOffset(20, 158), UDim2.fromOffset(200, 14))
-	text(settingsPage, "Pick a look for the window and the tab bar", 11, Enum.Font.Gotham, C.Dim, UDim2.fromOffset(20, 174), UDim2.new(1, -40, 0, 14))
+	text(settingsPage, "THEMES", 10, Enum.Font.GothamMedium, C.Dim, UDim2.fromOffset(20, 76), UDim2.fromOffset(200, 14))
+	text(settingsPage, "Pick a look for the window and the tab bar", 11, Enum.Font.Gotham, C.Dim, UDim2.fromOffset(20, 92), UDim2.new(1, -40, 0, 14))
 
 	local themeScroll = mk("ScrollingFrame", {
 		Name = "ThemeList",
-		Position = UDim2.fromOffset(10, 198),
-		Size = UDim2.fromOffset(400, 312),
+		Position = UDim2.fromOffset(10, 118),
+		Size = UDim2.fromOffset(400, 392),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 2,
@@ -2147,7 +2130,7 @@ do
 		connection = humanoid.HealthChanged:Connect(function(health2)
 			local humanoidRootPart2 = arg:FindFirstChild("HumanoidRootPart")
 
-			if health2 <= 0 and humanoidRootPart2 and humanoidRootPart2.CFrame.Y <= 0 and not getgenv().AllowDeath then
+			if health2 <= 0 and humanoidRootPart2 and humanoidRootPart2.CFrame.Y <= 0 then
 				humanoid.Health = health
 			end
 		end)
@@ -2506,9 +2489,10 @@ do
 		local function fn15(arg)
 			while true do
 				task.wait()
-				if not (not (localPlayer.Character == arg and arg:FindFirstChild("HumanoidRootPart") and arg:FindFirstChildOfClass("Humanoid"))) then
-					break
+				if not (localPlayer.Character == arg and arg:FindFirstChild("HumanoidRootPart") and arg:FindFirstChildOfClass("Humanoid")) then
+					continue
 				end
+				break
 			end
 
 			if localPlayer.Character ~= arg then
@@ -2554,9 +2538,10 @@ do
 							end
 
 							RunService.RenderStepped:Wait()
-							if not (not (not getgenv().desync or arg:FindFirstChild("AbsoluteImmortal"))) then
-								break
+							if not (not getgenv().desync or arg:FindFirstChild("AbsoluteImmortal")) then
+								continue
 							end
+							break
 						end
 
 						for _, v6 in pairs(tbl6) do
@@ -2588,9 +2573,10 @@ do
 										end
 
 										absoluteImmortal = absoluteImmortal or localPlayer.Character and localPlayer.Character ~= arg
-										if not (not absoluteImmortal) then
-											break
+										if not absoluteImmortal then
+											continue
 										end
+										break
 									end
 
 									descendant.Transparency = 0
@@ -2899,9 +2885,10 @@ do
 							flag12 = true
 							getgenv().desync = { CFrame = CFrame.new(9e9, 9e9, 9e9) }
 							task.wait()
-							if not (not (descendant.Parent ~= arg or humanoid2.Health <= 0)) then
-								break
+							if not (descendant.Parent ~= arg or humanoid2.Health <= 0) then
+								continue
 							end
+							break
 						end
 
 						flag12 = false
@@ -3216,9 +3203,10 @@ do
 								flag15 = tick() >= n12
 							end
 
-							if not (not flag15) then
-								break
+							if not flag15 then
+								continue
 							end
+							break
 						end
 
 						flag13 = true
@@ -3428,7 +3416,11 @@ end)
 
 					local function fn39()
 						for _, v12 in pairs(fn19()) do
-							if not tbl8[v12] and fn35(v12) then
+							if tbl8[v12] then
+								continue
+							end
+
+							if fn35(v12) then
 								return true
 							end
 						end
@@ -3573,7 +3565,6 @@ end)
 					end
 
 					while true do
-						local again = false
 						if arg2.IsPlaying and tick() < n9 then
 							if flag13 then
 								fn40()
@@ -3607,7 +3598,7 @@ end)
 										if fn39() then
 											fn24()
 											v10 = nil
-											again = true
+											continue
 										else
 											fn40()
 											break
@@ -3621,18 +3612,16 @@ end)
 											fn40()
 											break
 										else
-											again = true
+											continue
 										end
 									end
 								else
-									again = true
+									continue
 								end
 							end
 						end
 
-						if not again then
-							break
-						end
+						break
 					end
 
 					fn40()
@@ -3647,52 +3636,9 @@ end)
 		local value = totalKills.Value
 		n5 = totalKills.Value - savedCarriedKills
 
-		-- Reset Auto at 9th kill (toggle lives in the Settings tab)
-		local lastTotal = totalKills.Value
-		local killsThisLife = 0
-		local resetting = false
-		localPlayer.CharacterAdded:Connect(function()
-			killsThisLife = 0
-			resetting = false
-			getgenv().AllowDeath = false
-		end)
-
 		while true do
 			task.wait(0.25)
 			n6 = totalKills.Value
-
-			if getgenv().AutoResetAt9 ~= false then
-				if n6 > lastTotal then
-					killsThisLife = killsThisLife + (n6 - lastTotal)
-				end
-
-				if flag3 and not resetting and killsThisLife >= 9 then
-					resetting = true
-					killsThisLife = 0
-					print("[Untitled Hub] 9 kills reached, resetting character")
-					getgenv().AllowDeath = true
-					pcall(function()
-						local ch = localPlayer.Character
-						local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-						if hum then
-							hum.Health = 0
-							pcall(function()
-								hum:ChangeState(Enum.HumanoidStateType.Dead)
-							end)
-						end
-						if ch then
-							ch:BreakJoints()
-						end
-					end)
-					task.delay(5, function()
-						resetting = false
-						getgenv().AllowDeath = false
-					end)
-				end
-			else
-				killsThisLife = 0
-			end
-			lastTotal = n6
 			n3 = n6 - n5
 			n7 = n6 - value
 			local attribute2 = localPlayer:GetAttribute("LastEmoteSpin")
@@ -3877,9 +3823,10 @@ end)
 
 		while true do
 			task.wait()
-			if not (not (not flag6 and not flag8)) then
-				break
+			if not (not flag6 and not flag8) then
+				continue
 			end
+			break
 		end
 
 		fn8()
@@ -4261,7 +4208,6 @@ end)
 			n11 = n11 + 1
 			print("[Untitled Hub] Connecting... (attempt " .. n11 .. ")")
 			local flag13, flag14
-			local retry = false
 
 			if fn12() then
 				while flag do
@@ -4279,7 +4225,7 @@ end)
 						warn("[Untitled Hub] Max retries reached, giving up")
 						break
 					else
-						retry = true
+						continue
 					end
 				end
 			else
@@ -4293,13 +4239,11 @@ end)
 					warn("[Untitled Hub] Max retries reached, giving up")
 					break
 				else
-					retry = true
+					continue
 				end
 			end
 
-			if not retry then
-				break
-			end
+			break
 		end
 	end)
 
@@ -4571,9 +4515,10 @@ do
 					end
 
 					RunService.RenderStepped:Wait()
-					if not (not (character2 and character2.Health <= 0 or humanoid and humanoid.Health <= 0 or tick() >= now + 10)) then
-						break
+					if not (character2 and character2.Health <= 0 or humanoid and humanoid.Health <= 0 or tick() >= now + 10) then
+						continue
 					end
+					break
 				end
 
 				if workspace.CurrentCamera then
@@ -4746,9 +4691,10 @@ do
 
 		while true do
 			task.wait()
-			if not (not (not arg2.Parent or arg2:FindFirstChild("HumanoidRootPart") and arg2:FindFirstChildOfClass("Humanoid"))) then
-				break
+			if not (not arg2.Parent or arg2:FindFirstChild("HumanoidRootPart") and arg2:FindFirstChildOfClass("Humanoid")) then
+				continue
 			end
+			break
 		end
 
 		if not arg2.Parent then
@@ -4998,9 +4944,10 @@ do
 						end
 
 						RunService.RenderStepped:Wait()
-						if not (not (tick() >= now + 1.85 or not arg3.IsPlaying)) then
-							break
+						if not (tick() >= now + 1.85 or not arg3.IsPlaying) then
+							continue
 						end
+						break
 					end
 
 					getgenv().desync = nil
@@ -5055,9 +5002,10 @@ do
 						end
 
 						RunService.RenderStepped:Wait()
-						if not (not (tick() >= now + 1.5 or not arg3.IsPlaying)) then
-							break
+						if not (tick() >= now + 1.5 or not arg3.IsPlaying) then
+							continue
 						end
+						break
 					end
 
 					getgenv().desync = nil
@@ -5247,9 +5195,10 @@ do
 						end
 
 						RunService.RenderStepped:Wait()
-						if not (not (tick() >= now + 2 or not arg3.IsPlaying)) then
-							break
+						if not (tick() >= now + 2 or not arg3.IsPlaying) then
+							continue
 						end
+						break
 					end
 
 					getgenv().desync = nil
@@ -5331,9 +5280,10 @@ do
 							end
 
 							RunService.RenderStepped:Wait()
-							if not (not (tick() >= now + 0.85 or not arg3.IsPlaying)) then
-								break
+							if not (tick() >= now + 0.85 or not arg3.IsPlaying) then
+								continue
 							end
+							break
 						end
 
 						getgenv().desync = nil
@@ -5513,9 +5463,10 @@ do
 					while true do
 						task.wait()
 						local cFrame2 = humanoidRootPart.CFrame
-						if not (not ((fn22() - (cFrame2 * CFrame.new(0, 0, -25)).Position).Magnitude <= 25 or fn18(humanoid, "15128849047") or tick() >= now + 0.75)) then
-							break
+						if not ((fn22() - (cFrame2 * CFrame.new(0, 0, -25)).Position).Magnitude <= 25 or fn18(humanoid, "15128849047") or tick() >= now + 0.75) then
+							continue
 						end
+						break
 					end
 
 					if not fn18(humanoid, "15128849047") then
@@ -5635,9 +5586,10 @@ do
 					while true do
 						part.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -part.Size.Z / 2)
 						RunService.RenderStepped:Wait()
-						if not (not (flag11 or tick() >= now + 3 or not arg3.IsPlaying)) then
-							break
+						if not (flag11 or tick() >= now + 3 or not arg3.IsPlaying) then
+							continue
 						end
+						break
 					end
 
 					if flag11 then
@@ -5747,9 +5699,10 @@ do
 						while true do
 							part.CFrame = humanoidRootPart.CFrame * CFrame.new(0, 0, -part.Size.Z / 2)
 							RunService.RenderStepped:Wait()
-							if not (not (flag11 or tick() >= now + 3 or not arg3.IsPlaying)) then
-								break
+							if not (flag11 or tick() >= now + 3 or not arg3.IsPlaying) then
+								continue
 							end
+							break
 						end
 
 						if flag11 then
@@ -5848,9 +5801,10 @@ do
 						end
 
 						RunService.RenderStepped:Wait()
-						if not (not (tick() >= now + 4 or not arg3.IsPlaying)) then
-							break
+						if not (tick() >= now + 4 or not arg3.IsPlaying) then
+							continue
 						end
+						break
 					end
 
 					getgenv().desync = nil
@@ -5914,9 +5868,10 @@ do
 							end
 
 							RunService.RenderStepped:Wait()
-							if not (not (tick() >= now + 6 or not arg3.IsPlaying)) then
-								break
+							if not (tick() >= now + 6 or not arg3.IsPlaying) then
+								continue
 							end
+							break
 						end
 
 						getgenv().desync = nil
@@ -5990,9 +5945,10 @@ do
 						end
 
 						RunService.RenderStepped:Wait()
-						if not (not (tick() >= now + 2.5 or not arg3.IsPlaying)) then
-							break
+						if not (tick() >= now + 2.5 or not arg3.IsPlaying) then
+							continue
 						end
+						break
 					end
 
 					getgenv().desync = nil
@@ -6039,9 +5995,10 @@ do
 
 			while true do
 				RunService.RenderStepped:Wait()
-				if not (not (player:GetAttribute("PreloadDone") or tick() >= now + 30)) then
-					break
+				if not (player:GetAttribute("PreloadDone") or tick() >= now + 30) then
+					continue
 				end
+				break
 			end
 
 			if player and player.Parent then
